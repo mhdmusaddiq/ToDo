@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Traker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <div class="container">
+            <!--sidebar-->
+            <aside class="sidebar">
+                <div class="logo">
+                    <h2>TaskFlow</h2>
+                    <p>Plan. Focus. Achieve</p>
+                </div>
+
+                <ul class="nav-menu">
+                    <li class="active">🏠 Dashboard</li>
+                    <li>📋 Tasks</li>
+                    <li>📅 Calendar</li>
+                    <li>📈 Statistics</li>
+                    <li>⚙ Settings</li>
+                </ul>
+
+                <div class="side-progress">
+
+                    <p>🔥 Keep Going!</p>
+                    <span class="percent" id="sidebarPercent">0%</span>
+
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" id="sidebarFill" style="width: 0%;">
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </aside>
+
+            <!--Main Area-->
+            <div class="main">
+
+
+                <!--Top Navbar-->
+                <div class="topbar">
+
+                    <div class="welcomeMsg">
+                        <h1>WELCOME</h1>
+                        <p id="currentDate"></p>
+                    </div>
+
+                    <div class="profile">
+                        <span>🔔</span>
+                        <div class="user">U</div>
+                    </div>
+                </div>
+
+
+
+                <!-- Psychology-based progress message -->
+                <div class="motivebox">
+                    <p id="motiveMsg">✨ Start small, every task counts! You've got this.</p>
+                </div>
+
+                <!-- card -->
+                <div class="cardbox">
+                    <div class="card">
+                        <p>Total Tasks:</p>
+                        <h3 id="totalTasks">0</h3>
+                        <small>📋 All tasks</small>
+                    </div>
+                    <div class="card">
+                        <p>Completed:</p>
+                        <h3 id="completedTasks">0</h3>
+                        <small>✅ Done</small>
+                    </div>
+                    <div class="card">
+                        <p>Pending:</p>
+                        <h3 id="pendingTasks">0</h3>
+                        <small>⏳ In progress</small>
+                    </div>
+                    <div class="card">
+                        <p>Important:</p>
+                        <h3 id="importantTasks">0</h3>
+                        <small>⭐ Priority</small>
+                    </div>
+                </div>
+
+
+                <!-- Filter buttons -->
+
+                <div class="filter-tebs">
+                    <button class="filter-button active" data-filter="all">📋 All</button>
+                    <button class="filter-button" data-filter="pending">⏳ Pending</button>
+                    <button class="filter-button" data-filter="completed">✅ Completed</button>
+                </div>
+
+
+                <!-- Add Task Area -->
+                <div class="add-task-area">
+                    <input type="text" id="taskInput" placeholder="Write a new task...">
+                    <input type="time" id="taskTime" value="05:00">
+                    <button id="addTaskBtn">+Add Task</button>
+                </div>
+
+                <!-- Task List -->
+
+                <div class="task-list" id="taskListContainer">
+                    <div class="task-item">
+                        <div class="user-task">
+                            <input type="checkbox" data-id="1" class="task-checkbox">
+                            <span class="task-title">Work Up</span>
+                            <span class="task-time">04:00</span>
+                        </div>
+                        <button class="delete-btn" data-id="1">🗑️</button>
+                    </div>
+                    <div class="task-item">
+                        <div class="user-task">
+                            <input type="checkbox" data-id="2" class="task-checkbox">
+                            <span class="task-title">Pray</span>
+                            <span class="task-time">05:00</span>
+                        </div>
+                        <button class="delete-btn" data-id="2">🗑️</button>
+                    </div>
+                    <div class="task-item">
+                        <div class="user-task">
+                            <input type="checkbox" data-id="3" class="task-checkbox">
+                            <span class="task-title">Work Out</span>
+                            <span class="task-time">06:00</span>
+                        </div>
+                        <button class="delete-btn" data-id="3">🗑️</button>
+                    </div>
+                </div>
+
+
+                <!-- Two Column Layout: Upcoming + Calendar -->
+                <div class="two-column-row">
+
+                    <!-- LEFT: Upcoming Tasks (Working) -->
+                    <div class="upcoming-col">
+                        <div class="upcoming-box">
+                            <div class="upcoming-header">
+                                <span>⏰ Upcoming Tasks</span>
+                                <small>Next 2 pending tasks</small>
+                            </div>
+                            <div id="upcomingList" class="upcoming-list">
+                                <div class="no-upcoming">✨ No pending tasks</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- RIGHT: Full Calendar using Embed API (Commented - No Active Call) -->
+                    <div class="calendar-col">
+                        <div class="calendar-box">
+                            
+
+                            <!--  -->
+                            <div id="simpleCalendar" class="simple-calendar">
+                                <div class="calendar-month" id="calendarMonthYear"></div>
+                                <div class="calendar-weekdays">
+                                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                                </div>
+                                <div id="calendarDates" class="calendar-dates"></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+                <!-- main cls end -->
+            </div>
+
+
+
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
